@@ -1,0 +1,180 @@
+[
+  {
+    "scenario": "01-mercado-y-datos",
+    "question": "¿Qué región vendió más en 2024 y qué tendencia de mercado de e-commerce respalda ese resultado?",
+    "thread_id": "t-54d422b42e69",
+    "answer": "En 2024, la región que vendió más fue la **Este**, con un total de **600,600** en ingresos. Este resultado se respalda por varias tendencias en el mercado de e-commerce:\n\n1. La región Este concentró los mayores volúmenes de compra online, impulsada por una alta penetración de banda ancha y la entrega en el mismo día, lo que facilita las compras. [Fuente: retail-digital-2024.md#0].\n\n2. Un notable **62%** de las compras de electrónica de consumo en esta región se inician en una app móvil, lo que indica una fuerte adopción de tecnología móvil. [Fuente: retail-digital-2024.md#0].\n\n3. La entrega rápida ha demostrado aumentar la conversión en un **18%**, lo que refuerza la tendencia hacia la inmediatez en la entrega, un factor clave para el éxito del e-commerce. [Fuente: retail-digital-2024.md#0].\n\n4. En contraste, la región Sur enfrenta desafíos como costos logísticos más altos y menor penetración de entrega rápida, lo que limita sus ventas online en comparación con la región Este. [Fuente: logistica-latam.md#0].\n\n5. Además, el financiamiento en cuotas sin interés ha sido un motor de compra en las regiones Norte y Este, reflejando una tendencia hacia opciones de pago más accesibles. [Fuente: reporte-smartphones.md#0].\n\nCONCLUSIÓN: La región Este lideró las ventas en 2024, apoyada por la alta penetración de tecnología móvil y la entrega rápida, lo que resalta la importancia de la inmediatez y la accesibilidad en el e-commerce.",
+    "approved": true,
+    "revisions": 0,
+    "route": [
+      "research_agent",
+      "analyst_agent",
+      "validation",
+      "END"
+    ],
+    "sources": [
+      "retail-digital-2024.md#0",
+      "logistica-latam.md#0",
+      "reporte-smartphones.md#0"
+    ],
+    "usage": {
+      "input_tokens": 4574,
+      "output_tokens": 784,
+      "total_tokens": 5358,
+      "llm_calls": 6
+    },
+    "cached": false,
+    "latency_ms": 17203
+  },
+  {
+    "scenario": "02-docs-tecnicas",
+    "question": "¿Cómo permito peticiones desde otro origen (CORS) en mi aplicación FastAPI?",
+    "thread_id": "t-ec487eef7ff3",
+    "answer": "Para permitir peticiones desde otro origen (CORS) en tu aplicación FastAPI, debes seguir estos pasos:\n\n1. Importa `CORSMiddleware` desde `starlette.middleware.cors`.\n2. Crea una lista de orígenes permitidos (como cadenas).\n3. Añade `CORSMiddleware` como un middleware a tu aplicación FastAPI.\n\nAquí tienes un ejemplo de cómo hacerlo:\n\n```python\nfrom fastapi import FastAPI\nfrom starlette.middleware.cors import CORSMiddleware\n\napp = FastAPI()\n\n# Lista de orígenes permitidos\norigins = [\n    \"http://localhost:3000\",\n    \"https://miaplicacion.com\",\n]\n\n# Añadiendo el middleware CORS\napp.add_middleware(\n    CORSMiddleware,\n    allow_origins=origins,  # Permitir estos orígenes\n    allow_credentials=True,   # Permitir credenciales\n    allow_methods=[\"*\"],      # Permitir todos los métodos\n    allow_headers=[\"*\"],      # Permitir todas las cabeceras\n)\n```\n\nAdemás, puedes especificar si tu backend permite credenciales (cabeceras de autorización, cookies, etc.), métodos HTTP específicos (`POST`, `PUT`) o todos ellos usando el comodín `\"*\"`, y cabeceras HTTP específicas o todas ellas con el comodín `\"*\"`.\n\nTen en cuenta que los parámetros predeterminados de `CORSMiddleware` son restrictivos, por lo que necesitarás habilitar explícitamente los orígenes, métodos o cabeceras que desees permitir para que los navegadores puedan utilizarlos en un contexto de dominio cruzado [Fuente: cors.md#3].\n\nCONCLUSIÓN: Para habilitar CORS en FastAPI, utiliza `CORSMiddleware` y configura los orígenes, métodos y cabeceras permitidos según tus necesidades.",
+    "approved": true,
+    "revisions": 0,
+    "route": [
+      "research_agent",
+      "analyst_agent",
+      "validation",
+      "END"
+    ],
+    "sources": [
+      "cors.md#3"
+    ],
+    "usage": {
+      "input_tokens": 3201,
+      "output_tokens": 655,
+      "total_tokens": 3856,
+      "llm_calls": 5
+    },
+    "cached": false,
+    "latency_ms": 12011
+  },
+  {
+    "scenario": "03-solo-datos",
+    "question": "¿Cuánto creció en porcentaje la venta de laptops en la región Este entre 2023 y 2024 en ingresos?",
+    "thread_id": "t-8a9acd2112da",
+    "answer": "En la región Este, los ingresos por la venta de laptops crecieron un 35.4% entre 2023 y 2024. En 2023, los ingresos fueron de 240,000, mientras que en 2024 alcanzaron los 325,000.\n\nCONCLUSIÓN: La venta de laptops en la región Este creció un 35.4% en ingresos entre 2023 y 2024.",
+    "approved": true,
+    "revisions": 0,
+    "route": [
+      "analyst_agent",
+      "research_agent",
+      "analyst_agent",
+      "validation",
+      "END"
+    ],
+    "sources": [
+      "consumo-tech.md#0"
+    ],
+    "usage": {
+      "input_tokens": 6743,
+      "output_tokens": 505,
+      "total_tokens": 7248,
+      "llm_calls": 12
+    },
+    "cached": false,
+    "latency_ms": 16119
+  },
+  {
+    "scenario": "04-multi-turno-a",
+    "question": "¿Qué región vendió más celulares en 2024?",
+    "thread_id": "evidence-memoria-20261228-192051",
+    "answer": "En 2024, la región que vendió más celulares fue la región Este, con un total de 520 unidades vendidas. En comparación, la región Norte vendió 340 unidades. Esto representa un total de 860 unidades vendidas en ambas regiones. La variación porcentual entre la región con más ventas (Este) y la que menos (Norte) fue del -34.6%.\n\nAdemás, se destaca que la región Este se benefició de una alta penetración de banda ancha y entrega en el mismo día, lo que facilitó las compras desde dispositivos móviles [Fuente: retail-digital-2024.md#0].\n\nCONCLUSIÓN: La región Este fue la que más celulares vendió en 2024.",
+    "approved": true,
+    "revisions": 0,
+    "route": [
+      "analyst_agent",
+      "research_agent",
+      "analyst_agent",
+      "validation",
+      "END"
+    ],
+    "sources": [
+      "retail-digital-2024.md#0"
+    ],
+    "usage": {
+      "input_tokens": 4700,
+      "output_tokens": 514,
+      "total_tokens": 5214,
+      "llm_calls": 10
+    },
+    "cached": false,
+    "latency_ms": 14277
+  },
+  {
+    "scenario": "05-multi-turno-b",
+    "question": "¿Y en laptops? Compárala con lo que me dijiste antes.",
+    "thread_id": "evidence-memoria-20261228-192051",
+    "answer": "En 2024, las ventas de laptops se distribuyeron de la siguiente manera por región:\n\n- **Este**: 260 unidades\n- **Norte**: 150 unidades\n- **Oeste**: 95 unidades\n- **Sur**: 85 unidades\n\nEsto suma un total de **590 unidades** vendidas en 2024. La variación porcentual entre la región con más ventas (Este) y la que menos (Sur) fue del **-67.3%**.\n\nEn comparación, en 2023 las ventas de laptops fueron:\n\n- **Este**: 200 unidades\n- **Norte**: 120 unidades\n- **Oeste**: 70 unidades\n- **Sur**: 90 unidades\n\nEsto suma un total de **480 unidades** vendidas en 2023, con una variación porcentual del **-55.0%** entre la región con más ventas (Este) y la que menos (Oeste).\n\nEn resumen, las laptops mostraron un crecimiento significativo del **8.3%** en unidades vendidas de 2023 a 2024, lo que refleja un aumento en la demanda impulsada por el trabajo híbrido, en contraste con el crecimiento más moderado de los celulares.\n\nCONCLUSIÓN: Las ventas de laptops en 2024 fueron superiores a las de 2023, con un total de 590 unidades vendidas, destacando la región Este como la más fuerte en ventas.",
+    "approved": true,
+    "revisions": 0,
+    "route": [
+      "research_agent",
+      "analyst_agent",
+      "validation",
+      "END"
+    ],
+    "sources": [
+      "consumo-tech.md#0"
+    ],
+    "usage": {
+      "input_tokens": 6049,
+      "output_tokens": 731,
+      "total_tokens": 6780,
+      "llm_calls": 7
+    },
+    "cached": false,
+    "latency_ms": 14322
+  },
+  {
+    "scenario": "06-logistica",
+    "question": "¿Por qué la región Sur vende menos que las demás y qué se recomienda?",
+    "thread_id": "t-93d07aa91ac4",
+    "answer": "La región Sur vende menos que las demás regiones, con un total de 175 unidades vendidas y unos ingresos de 210,000. En comparación, la región Este lidera con 1,390 unidades y 1,045,600 en ingresos, seguida por la región Norte con 910 unidades y 658,300 en ingresos, y la región Oeste con 165 unidades y 202,750 en ingresos.\n\nLas razones detrás de estas bajas ventas en la región Sur incluyen:\n\n1. **Costos logísticos más altos**: La región Sur enfrenta costos logísticos significativamente más altos, siendo el costo promedio de última milla un 35% superior al de la región Este. Esto afecta negativamente las ventas online en esta región. [Fuente: logistica-latam.md#0].\n\n2. **Menor penetración de entrega rápida**: La región Sur tiene una menor penetración de servicios de entrega rápida, lo que también frena sus ventas online. [Fuente: logistica-latam.md#0].\n\nPara mejorar las ventas en la región Sur, se recomiendan las siguientes acciones:\n\n1. **Establecimiento de centros de distribución regionales**: Esto podría ayudar a reducir el costo de última milla hasta en un 22% y mejorar la tasa de entrega al primer intento. [Fuente: logistica-latam.md#0].\n\n2. **Implementación de lockers de retiro**: Esta estrategia también puede contribuir a la reducción de costos logísticos y mejorar la experiencia del cliente al facilitar la recogida de productos. [Fuente: logistica-latam.md#0].\n\nCONCLUSIÓN: La región Sur vende menos debido a altos costos logísticos y baja penetración de entrega rápida. Se recomienda establecer centros de distribución y lockers de retiro para mejorar las ventas.",
+    "approved": true,
+    "revisions": 0,
+    "route": [
+      "research_agent",
+      "analyst_agent",
+      "validation",
+      "END"
+    ],
+    "sources": [
+      "logistica-latam.md#0"
+    ],
+    "usage": {
+      "input_tokens": 4656,
+      "output_tokens": 830,
+      "total_tokens": 5486,
+      "llm_calls": 6
+    },
+    "cached": false,
+    "latency_ms": 15047
+  },
+  {
+    "scenario": "thread-history",
+    "history": {
+      "thread_id": "evidence-memoria-20261228-192051",
+      "messages": [
+        {
+          "role": "user",
+          "content": "¿Qué región vendió más celulares en 2024?"
+        },
+        {
+          "role": "assistant",
+          "content": "En 2024, la región que vendió más celulares fue la región Este, con un total de 520 unidades vendidas. En comparación, la región Norte vendió 340 unidades. Esto representa un total de 860 unidades vendidas en ambas regiones. La variación porcentual entre la región con más ventas (Este) y la que menos (Norte) fue del -34.6%.\n\nAdemás, se destaca que la región Este se benefició de una alta penetración de banda ancha y entrega en el mismo día, lo que facilitó las compras desde dispositivos móviles [Fuente: retail-digital-2024.md#0].\n\nCONCLUSIÓN: La región Este fue la que más celulares vendió en 2024."
+        },
+        {
+          "role": "user",
+          "content": "¿Y en laptops? Compárala con lo que me dijiste antes."
+        },
+        {
+          "role": "assistant",
+          "content": "En 2024, las ventas de laptops se distribuyeron de la siguiente manera por región:\n\n- **Este**: 260 unidades\n- **Norte**: 150 unidades\n- **Oeste**: 95 unidades\n- **Sur**: 85 unidades\n\nEsto suma un total de **590 unidades** vendidas en 2024. La variación porcentual entre la región con más ventas (Este) y la que menos (Sur) fue del **-67.3%**.\n\nEn comparación, en 2023 las ventas de laptops fueron:\n\n- **Este**: 200 unidades\n- **Norte**: 120 unidades\n- **Oeste**: 70 unidades\n- **Sur**: 90 unidades\n\nEsto suma un total de **480 unidades** vendidas en 2023, con una variación porcentual del **-55.0%** entre la región con más ventas (Este) y la que menos (Oeste).\n\nEn resumen, las laptops mostraron un crecimiento significativo del **8.3%** en unidades vendidas de 2023 a 2024, lo que refleja un aumento en la demanda impulsada por el trabajo híbrido, en contraste con el crecimiento más moderado de los celulares.\n\nCONCLUSIÓN: Las ventas de laptops en 2024 fueron superiores a las de 2023, con un total de 590 unidades vendidas, destacando la región Este como la más fuerte en ventas."
+        }
+      ]
+    }
+  }
+]

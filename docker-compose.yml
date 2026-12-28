@@ -1,0 +1,31 @@
+# Un solo comando:  docker compose up --build
+# API: http://localhost:8000/docs  ·  Phoenix (trazas): http://localhost:6006
+services:
+  api:
+    build: .
+    env_file: .env                       # OPENAI_API_KEY, LLM_MODEL, ... (nunca en la imagen)
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      PHOENIX_COLLECTOR_ENDPOINT: http://phoenix:6006
+    ports: ["8000:8000"]
+    volumes:
+      - state:/app/data/state            # checkpoints (SQLite) persistentes entre reinicios
+      - index:/app/data/index            # índice vectorial persistido
+      - ./traces:/app/traces             # spans JSONL locales
+    depends_on:
+      redis: { condition: service_started }
+      phoenix: { condition: service_started }
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  phoenix:
+    image: arizephoenix/phoenix:latest   # UI de trazas en :6006 (OTLP/HTTP en /v1/traces)
+    ports: ["6006:6006"]
+    restart: unless-stopped
+
+volumes:
+  state:
+  index:
